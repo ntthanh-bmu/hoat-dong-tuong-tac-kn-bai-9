@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Bài 9 — Thuốc dạng mềm, bán rắn và thuốc có nguồn gốc từ dược liệu: Hoạt động tương tác</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --teal:#14655A;
+  --teal-deep:#0E463C;
+  --teal-mid:#5A9A8B;
+  --teal-pale:#E3F0EC;
+  --teal-mist:#F2F8F6;
+  --leaf:#3E7D4E;
+  --leaf-soft:#E7F2E9;
+  --amber:#D9A441;
+  --blood:#B03A2E;
+  --blood-soft:#FBEAE8;
+  --ink:#1D2A28;
+  --ink-soft:#42545F;
+  --line:#C4D4CE;
+  --card:#FFFFFF;
+  --ok:#1E7A46;
+  --ok-soft:#E6F4EC;
+  --warn:#9A6B12;
+  --chip:#FFFFFF;
+  --pool:#EFF6F3;
+  --shadow:0 1px 3px rgba(14,70,60,.14),0 4px 14px rgba(14,70,60,.08);
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --teal:#8CC8B8;
+    --teal-deep:#0B1F1A;
+    --teal-mid:#6FA99A;
+    --teal-pale:#1B322C;
+    --teal-mist:#142420;
+    --leaf:#8CC79B;
+    --leaf-soft:#1C3527;
+    --amber:#E0BC6A;
+    --blood:#E88A7D;
+    --blood-soft:#3A211D;
+    --ink:#E7EEEC;
+    --ink-soft:#A9BCC7;
+    --line:#33584F;
+    --card:#182A26;
+    --ok:#7CC79B;
+    --ok-soft:#173528;
+    --warn:#E0BC6A;
+    --chip:#1E3345;
+    --pool:#132430;
+    --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:
+    linear-gradient(180deg,var(--teal-pale) 0,var(--teal-mist) 340px,var(--teal-mist) 100%);
+  line-height:1.55;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 48px}
+
+/* ---------- Header ---------- */
+header{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--teal-deep) 0%,#14655A 62%,#1F7A68 100%);color:#F2F6F8}
+@media (prefers-color-scheme: dark){header{background:linear-gradient(160deg,#081713 0%,#123329 62%,#17453A 100%)}}
+header .wrap{padding-top:26px;padding-bottom:20px;position:relative;z-index:2}
+header h1{font-size:clamp(22px,5.4vw,32px);line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:.1px}
+header .quote{margin:0;font-size:15.5px;color:#C9E2DA;font-style:italic}
+header .meta{margin:10px 0 0;font-size:13px;color:#9FC4B8}
+.hero-art{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-art svg{width:100%;height:100%;display:block}
+.hero-icons{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-fig{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#DCE8EF}
+.hero-fig svg{flex:none}
+
+/* ---------- Activity shell ---------- */
+section.activity{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-top:22px;padding:20px 18px 22px}
+section.activity>h2{margin:0;font-size:20px;line-height:1.3;color:var(--teal);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+section.activity>h2 .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--teal);color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}
+@media (prefers-color-scheme: dark){section.activity>h2 .tag{background:#2E7D6B;color:#EAF2F7}}
+.de-bai{border-left:4px solid var(--teal-mid);background:var(--pool);border-radius:0 var(--radius) var(--radius) 0;padding:12px 14px;margin:14px 0 18px}
+.de-bai .db-label{font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+.de-bai p{margin:0;font-size:15px}
+.lo-line{font-size:13px;color:var(--ink-soft);margin:-8px 0 14px}
+h3.round-title{font-size:16.5px;margin:20px 0 4px;color:var(--ink)}
+h3.round-title:first-of-type{margin-top:4px}
+.round-note{font-size:13.5px;color:var(--ink-soft);margin:0 0 10px}
+
+/* ---------- HĐ1 chips & zones ---------- */
+.score-line{font-weight:700;font-size:15px;color:var(--teal);background:var(--teal-pale);border-radius:var(--radius);padding:9px 13px;margin:0 0 14px;display:inline-block}
+.pool{border:1.5px dashed var(--teal-mid);border-radius:var(--radius);background:var(--pool);padding:12px;min-height:60px}
+.pool-label{font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  appearance:none;border:1.5px solid var(--teal-mid);background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:10px 14px;font-size:14px;line-height:1.35;cursor:grab;text-align:left;
+  min-height:44px;max-width:100%;box-shadow:0 1px 2px rgba(14,70,60,.12);
+}
+.chip:active{cursor:grabbing}
+.chip.selected{border-color:var(--teal);background:var(--teal-pale);outline:2px solid var(--teal);outline-offset:1px;font-weight:600}
+.chip.locked{border-color:var(--ok);background:var(--ok-soft);color:var(--ink);cursor:default;font-weight:600}
+.chip.wrong{border-color:var(--blood);background:var(--blood-soft)}
+.zones{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.zones{grid-template-columns:1fr 1fr}}
+.zone{border:1.5px solid var(--line);border-radius:var(--radius);padding:12px;min-height:96px;background:var(--card)}
+.zone.dragover{border-color:var(--teal);background:var(--teal-pale)}
+.zone h4{margin:0 0 8px;font-size:15px;color:var(--teal);display:flex;align-items:center;gap:8px}
+.zone h4 .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.zone .chips{min-height:44px}
+.zone-empty{font-size:13px;color:var(--ink-soft);font-style:italic;margin:2px 0}
+
+/* ---------- Buttons & feedback ---------- */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{
+  appearance:none;border-radius:var(--radius);border:1.5px solid var(--teal);
+  background:var(--teal);color:#fff;font-size:15px;font-weight:600;padding:11px 20px;min-height:44px;cursor:pointer;
+}
+@media (prefers-color-scheme: dark){.btn{background:#2E7D6B;border-color:#2E7D6B;color:#F0F6FA}}
+.btn.secondary{background:transparent;color:var(--teal)}
+@media (prefers-color-scheme: dark){.btn.secondary{color:var(--teal);background:transparent}}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible{outline:3px solid #E8A33D;outline-offset:2px}
+.feedback{border-radius:var(--radius);padding:12px 14px;margin-top:14px;font-size:14.5px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--ok-soft);border:1.5px solid var(--ok)}
+.feedback.bad{background:var(--blood-soft);border:1.5px solid var(--blood)}
+.feedback p{margin:0}
+.feedback p+p{margin-top:6px}
+.hint-box{border:1.5px solid var(--teal);background:var(--teal-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px}
+.hint-box p{margin:0 0 6px}
+.hint-box ul{margin:0;padding-left:20px}
+.hint-box li+li{margin-top:4px}
+.retry-reminder{border:1.5px solid var(--warn);background:var(--teal-pale);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px;font-weight:600}
+.retry-reminder p{margin:0}
+
+/* ---------- HĐ2 ordering ---------- */
+.order-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.order-item{
+  display:flex;gap:10px;align-items:stretch;border:1.5px solid var(--line);border-radius:var(--radius);
+  background:var(--card);padding:10px 12px;min-height:56px;
+}
+.order-item.dragging{opacity:.45}
+.order-item.dragover{border-color:var(--teal);background:var(--teal-pale)}
+.order-item.locked{border-color:var(--ok);background:var(--ok-soft)}
+.order-item.misplaced{border-color:var(--blood);background:var(--blood-soft)}
+.pos-badge{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+@media (prefers-color-scheme: dark){.pos-badge{background:#2E7D6B}}
+.order-item.locked .pos-badge{background:var(--ok)}
+.order-text{flex:1;font-size:14.5px;align-self:center}
+.move-btns{flex:none;display:flex;flex-direction:column;gap:6px}
+.move-btns button{
+  appearance:none;width:40px;height:36px;border-radius:8px;border:1.5px solid var(--teal-mid);
+  background:var(--chip);color:var(--teal);font-size:16px;cursor:pointer;line-height:1;
+}
+.move-btns button:disabled{opacity:.35;cursor:default}
+.grip{flex:none;align-self:center;color:var(--teal-mid);font-size:18px;cursor:grab;padding:4px 2px}
+.order-item.locked .grip,.order-item.locked .move-btns{visibility:hidden}
+.diagram-box{display:none;margin-top:16px;border:1.5px solid var(--ok);border-radius:var(--radius);background:var(--ok-soft);padding:14px}
+.diagram-box.show{display:block}
+.diagram-box h4{margin:0 0 10px;font-size:15px;color:var(--ok)}
+.diagram-box .svg-holder{overflow-x:auto;background:#fff;border-radius:8px;padding:8px}
+@media (prefers-color-scheme: dark){.diagram-box .svg-holder{background:#F4F7F8}}
+
+/* ---------- HĐ3 cases ---------- */
+.case{border:1.5px solid var(--line);border-radius:12px;padding:16px 14px;margin-top:18px}
+.case>h3{margin:0 0 8px;font-size:17px;color:var(--teal)}
+.scenario{background:var(--pool);border-radius:var(--radius);padding:12px 14px;font-size:14.5px;margin:0 0 6px}
+.scenario p{margin:0}
+.decision{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:12px}
+.decision h4{margin:0 0 6px;font-size:15.5px}
+.decision .q{margin:0 0 10px;font-size:14.5px;font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  appearance:none;text-align:left;border:1.5px solid var(--teal-mid);background:var(--chip);color:var(--ink);
+  border-radius:var(--radius);padding:11px 13px;font-size:14.5px;line-height:1.45;cursor:pointer;min-height:44px;width:100%;
+}
+.opt .letter{font-weight:700;color:var(--teal);margin-right:6px}
+.opt.wrong{border-color:var(--blood);background:var(--blood-soft)}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft);font-weight:600;cursor:default}
+.opt.selected{border-color:var(--teal);background:var(--teal-pale);outline:2px solid var(--teal);outline-offset:1px;font-weight:600}
+.attempts{font-size:13px;color:var(--ink-soft);margin-top:8px;display:none}
+.attempts.show{display:block}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.correct:disabled{opacity:1}
+.hint{display:none;margin-top:10px;font-size:13.5px;color:var(--warn);background:transparent;border-left:3px solid var(--warn);padding:6px 10px}
+.hint.show{display:block}
+.explain-label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px;color:var(--ink-soft)}
+textarea{
+  width:100%;min-height:64px;border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:10px 12px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink);resize:vertical;
+}
+.answer-box{display:none;margin-top:12px;background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:var(--radius);padding:12px 14px;font-size:14.5px}
+.answer-box.show{display:block}
+.answer-box .ab-label{font-weight:700;color:var(--ok);margin:0 0 4px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.answer-box p{margin:0}
+.criteria{font-size:13px;color:var(--ink-soft);margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
+.lock-note{display:none;margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--teal-pale);border:1.5px dashed var(--teal-mid);color:var(--ink-soft);font-size:14px}
+section.activity.locked{opacity:.6}
+section.activity.locked>*:not(.lock-note){pointer-events:none}
+section.activity.locked .lock-note{display:block}
+.case-status{font-size:14px;font-weight:700;color:var(--teal);margin-top:12px}
+@media(max-width:400px){
+  section.activity{padding:16px 12px 18px}
+  .chip{font-size:13.5px;padding:9px 12px}
+  .opt{font-size:14px}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 880 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="grn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5A9A8B" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#5A9A8B" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M-20 0 C150 60 260 20 420 55 C580 90 700 30 900 70 L900 0 Z" fill="url(#grn)"/>
+      <path d="M-20 30 C180 95 330 45 520 85 C660 112 780 70 900 100 L900 0 L-20 0 Z" fill="url(#grn)" opacity=".55"/>
+      <g transform="translate(700,18)">
+        <path d="M0 40 C-26 20 -26 -12 0 -22 C26 -12 26 20 0 40 Z" fill="#7BAF8A" opacity=".9"/>
+        <path d="M0 40 L0 -18" stroke="#2E7D6B" stroke-width="2"/>
+        <path d="M34 52 C14 34 16 6 38 -4 C56 8 54 36 34 52 Z" fill="#8CC79B" opacity=".85"/>
+        <path d="M-34 52 C-14 34 -16 6 -38 -4 C-56 8 -54 36 -34 52 Z" fill="#5A9A8B" opacity=".85"/>
+      </g>
+      <circle cx="800" cy="150" r="26" fill="#D9A441" opacity=".35"/>
+      <circle cx="800" cy="150" r="16" fill="#D9A441" opacity=".45"/>
+      <circle cx="120" cy="150" r="20" fill="#7BAF8A" opacity=".3"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <h1>Bài 9 — Thuốc dạng mềm, bán rắn và thuốc có nguồn gốc từ dược liệu: Hoạt động tương tác</h1>
+    <p class="quote">“Đọc đúng dạng thuốc — thử đúng phép thử — kết luận đúng lô thuốc.”</p>
+    <p class="meta">Kiểm nghiệm thuốc (DK1024) · Bài 9 · Thuốc đặt · Thuốc mềm dùng trên da và niêm mạc · Thuốc có nguồn gốc từ dược liệu</p>
+    <div class="hero-icons" aria-hidden="true">
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><path d="M8 3h8v4H8zM9 7h6l1 13a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 20z"/><path d="M10 12h4" stroke-linecap="round"/></svg>
+        Tuýp thuốc mỡ
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><rect x="3" y="7" width="18" height="11" rx="3"/><circle cx="8" cy="12.5" r="2.4" fill="#DCE8EF" stroke="none"/><circle cx="14" cy="12.5" r="2.4" fill="#DCE8EF" stroke="none"/><circle cx="19" cy="12.5" r="1.6" fill="#DCE8EF" stroke="none"/></svg>
+        Vỉ thuốc đạn
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7BAF8A" stroke-width="1.6"><path d="M12 21C7 16 7 9 12 3c5 6 5 13 0 18Z" fill="#7BAF8A" stroke="none"/><path d="M12 21V6" stroke="#DCE8EF"/></svg>
+        Lá dược liệu
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><path d="M4 10h16l-2 7a3 3 0 0 1-3 2.5h-6A3 3 0 0 1 6 17z"/><path d="M14 4l5 5" stroke-linecap="round"/></svg>
+        Cối chày
+      </span>
+      <span class="hero-fig">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#DCE8EF" stroke-width="1.6"><path d="M9 3h6v3H9zM8 6h8l1.5 13a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z"/><path d="M9.5 12h5" stroke-linecap="round"/></svg>
+        Lọ cao lỏng
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HĐ1 ================= -->
+  <section class="activity" id="hd1" aria-labelledby="hd1-title">
+    <h2><span class="tag">Hoạt động 1</span><span id="hd1-title">Nối thời gian rã và chỉ tiêu kiểm nghiệm với dạng thuốc</span></h2>
+    <div class="de-bai">
+      <p class="db-label">Đề bài</p>
+      <p>Hãy kéo thả mỗi thẻ vào đúng ngăn của nó. Vòng A: kéo thả các thẻ dạng thuốc đặt trong bảng dưới đây vào ô thời gian rã phù hợp. Vòng B: nối chỉ tiêu kiểm nghiệm với đúng dạng thuốc.</p>
+    </div>
+    <p class="lo-line">Kéo–thả thẻ vào ngăn trên máy tính, hoặc chạm vào thẻ rồi chạm vào ngăn trên điện thoại. Thẻ đặt sai vẫn ở lại trong ngăn — bấm “Kiểm tra” để chấm cả vòng một lần; sau lần chấm đầu được “Làm lại” 1 lần.</p>
+    <p class="score-line" id="hd1-score" aria-live="polite">Đã đúng 0/11</p>
+
+    <h3 class="round-title">Vòng A — Kéo thả các thẻ dạng thuốc đặt trong bảng dưới đây vào ô thời gian rã phù hợp</h3>
+    <p class="round-note">6 thẻ → 2 ngăn.</p>
+    <div class="pool" id="pool-a" aria-label="Ngân hàng thẻ vòng A">
+      <p class="pool-label">Ngân hàng thẻ</p>
+      <div class="chips" id="chips-a"></div>
+    </div>
+    <div class="zones" id="zones-a"></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="check-a">Kiểm tra</button>
+      <button type="button" class="btn secondary" id="reset-a" disabled>Làm lại</button>
+    </div>
+    <div class="feedback" id="fb-a" role="status"></div>
+    <div class="feedback" id="key-a" role="status"></div>
+
+    <h3 class="round-title">Vòng B — Nối chỉ tiêu kiểm nghiệm với dạng thuốc</h3>
+    <p class="round-note">5 thẻ → 5 ngăn.</p>
+    <div class="pool" id="pool-b" aria-label="Ngân hàng thẻ vòng B">
+      <p class="pool-label">Ngân hàng thẻ</p>
+      <div class="chips" id="chips-b"></div>
+    </div>
+    <div class="zones" id="zones-b"></div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="check-b">Kiểm tra</button>
+      <button type="button" class="btn secondary" id="reset-b" disabled>Làm lại</button>
+    </div>
+    <div class="feedback" id="fb-b" role="status"></div>
+    <div class="feedback" id="key-b" role="status"></div>
+  </section>
+
+  <!-- ================= HĐ2 ================= -->
+  <section class="activity locked" id="hd2" aria-labelledby="hd2-title">
+    <h2><span class="tag">Hoạt động 2</span><span id="hd2-title">Sắp xếp trình tự thử độ đồng đều liều phân phối trong một đơn vị đóng gói</span></h2>
+    <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ1 (nối đúng 11/11 thẻ).</p>
+    <div class="de-bai">
+      <p class="db-label">Đề bài</p>
+      <p>Hãy sắp xếp 6 thẻ dưới đây theo đúng trình tự thử độ đồng đều liều phân phối trong một đơn vị đóng gói — từ lúc lấy liều đầu tiên đến lúc kết luận đạt hay không đạt.</p>
+    </div>
+    <p class="lo-line">Kéo thẻ để đổi thứ tự, hoặc dùng nút ▲ ▼ ở mỗi thẻ trên điện thoại.</p>
+    <ol class="order-list" id="order-list"></ol>
+    <div class="btn-row">
+      <button type="button" class="btn" id="check-order">Kiểm tra thứ tự</button>
+      <button type="button" class="btn secondary" id="reset-order" disabled>Làm lại</button>
+    </div>
+    <div class="feedback" id="fb-order" role="status"></div>
+    <div class="diagram-box" id="diagram-box">
+      <h4>Sơ đồ hoàn chỉnh — Trình tự thử độ đồng đều liều phân phối trong một đơn vị đóng gói</h4>
+      <div class="svg-holder" id="svg-holder"></div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="download-svg">Tải sơ đồ SVG về ôn tập</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HĐ3 ================= -->
+  <section class="activity locked" id="hd3" aria-labelledby="hd3-title">
+    <h2><span class="tag">Hoạt động 3</span><span id="hd3-title">Chọn phương án kiểm nghiệm cho lô thuốc</span></h2>
+    <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ2 (sắp xếp đúng 6/6).</p>
+    <div class="de-bai">
+      <p class="db-label">Đề bài</p>
+      <p>Hãy chọn phương án kiểm nghiệm cho hai lô thuốc được đưa đến phòng kiểm nghiệm trong cùng một ca trực — một lọ cao lỏng và một gói hoàn mật ong — và trả lời 3 quyết định cho mỗi lô thuốc.</p>
+    </div>
+    <p class="lo-line">Chọn một phương án cho mỗi quyết định rồi bấm “Kiểm tra quyết định”, sau đó viết 1–2 câu giải thích. Mỗi quyết định chỉ được thử 2 lần: chọn sai lần 1 sẽ hiện gợi ý để chọn lại; chọn sai lần 2 sẽ hiện đáp án gợi ý đầy đủ và quyết định đó bị khóa, không được tính điểm. Khi chọn đúng, đáp án gợi ý đầy đủ hiện ra để đối chiếu với phần giải thích của bạn. Các tình huống đều là giả định, không phải lô thuốc thật.</p>
+    <div id="cases"></div>
+    <p class="criteria">Tiêu chí chấm phần giải thích viết tay: đúng quyết định (50%), đúng căn cứ từ bài giảng (30%), diễn đạt rõ ràng (20%).</p>
+  </section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ================= HĐ1 ================= */
+var ZONE_COLORS={"30":"#14655A","60":"#3E7D4E","dat":"#14655A","mem":"#2E7D6B","mat":"#7BAF8A","tonthuong":"#D9A441","dalieu":"#5B7A8C"};
+var ROUNDS={
+  a:{
+    zones:[
+      {id:"30",label:"30 phút"},
+      {id:"60",label:"60 phút"}
+    ],
+    chips:[
+      {id:"a1",zone:"30",text:"Thuốc đạn trực tràng dùng tá dược nền là chất béo"},
+      {id:"a2",zone:"30",text:"Nang đặt trực tràng"},
+      {id:"a3",zone:"30",text:"Viên nén đặt âm đạo"},
+      {id:"a4",zone:"30",text:"Nang đặt âm đạo"},
+      {id:"a5",zone:"60",text:"Thuốc đạn trực tràng dùng tá dược nền tan trong nước"},
+      {id:"a6",zone:"60",text:"Thuốc trứng"}
+    ],
+    goodText:"Đúng 6/6. Cặp dễ nhầm nhất là thuốc đạn nền béo (30 phút) với thuốc đạn nền tan trong nước (60 phút) — phân biệt bằng tá dược nền; và thuốc trứng (60 phút) với nang đặt âm đạo (30 phút) — phân biệt bằng dạng thuốc.",
+    badHint:"Ôn lại thời gian rã của thuốc đạn theo tá dược nền và thời gian rã của thuốc trứng, nang đặt trực tràng, viên nén đặt âm đạo, nang đặt âm đạo.",
+    total:6
+  },
+  b:{
+    zones:[
+      {id:"dat",label:"Thuốc đặt"},
+      {id:"mem",label:"Thuốc mềm dùng trên da và niêm mạc"},
+      {id:"mat",label:"Thuốc mềm dùng tại mắt"},
+      {id:"tonthuong",label:"Thuốc mềm dùng trên vùng da bị tổn thương nặng"},
+      {id:"dalieu",label:"Thuốc mềm đóng gói đa liều"}
+    ],
+    chips:[
+      {id:"b1",zone:"dat",text:"Độ rã của thuốc đạn và thuốc trứng"},
+      {id:"b2",zone:"mem",text:"Độ đồng nhất: cắt rời hai đầu đồ đựng và cắt dọc theo thân đồ đựng để bộc lộ thuốc bên trong"},
+      {id:"b3",zone:"mat",text:"Các chế phẩm mềm dùng tại mắt phải vô khuẩn"},
+      {id:"b4",zone:"tonthuong",text:"Các chế phẩm mềm dùng trên vùng da bị tổn thương nặng phải vô khuẩn"},
+      {id:"b5",zone:"dalieu",text:"Độ đồng đều khối lượng theo Phương pháp 4"}
+    ],
+    goodText:"Đúng 5/5. Phân biệt bằng phép thử đặc trưng: độ rã của thuốc đạn và thuốc trứng thuộc về thuốc đặt; độ đồng nhất thuộc về thuốc mềm; tính vô khuẩn thuộc về thuốc mềm dùng tại mắt và thuốc mềm dùng trên vùng da bị tổn thương nặng; độ đồng đều khối lượng theo Phương pháp 4 thuộc về thuốc mềm đóng gói đa liều.",
+    badHint:"Ôn lại yêu cầu chất lượng của thuốc đặt và thuốc mềm: phép thử nào thuộc về dạng thuốc nào.",
+    total:5
+  }
+};
+
+/* ---------- Gợi ý ôn tập sau lần chấm đầu (không hiện đáp án mẫu) ---------- */
+var REMINDER_TT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.";
+var HINTS_HD1 = {
+  a: {
+    a1: "Ôn lại thời gian rã của thuốc đạn trực tràng dùng tá dược nền là chất béo.",
+    a2: "Ôn lại thời gian rã của nang đặt trực tràng.",
+    a3: "Ôn lại thời gian rã của viên nén đặt âm đạo.",
+    a4: "Ôn lại thời gian rã của nang đặt âm đạo.",
+    a5: "Ôn lại thời gian rã của thuốc đạn trực tràng dùng tá dược nền tan trong nước.",
+    a6: "Ôn lại thời gian rã của thuốc trứng."
+  },
+  b: {
+    b1: "Ôn lại chỉ tiêu kiểm nghiệm của thuốc đặt: độ rã của thuốc đạn và thuốc trứng.",
+    b2: "Ôn lại chỉ tiêu kiểm nghiệm của thuốc mềm dùng trên da và niêm mạc: độ đồng nhất.",
+    b3: "Ôn lại yêu cầu vô khuẩn của các chế phẩm mềm dùng tại mắt.",
+    b4: "Ôn lại yêu cầu vô khuẩn của các chế phẩm mềm dùng trên vùng da bị tổn thương nặng.",
+    b5: "Ôn lại phép thử độ đồng đều khối lượng của thuốc mềm đóng gói đa liều."
+  }
+};
+var HINTS_HD2 = {
+  1: "Ôn lại bước đầu của phép thử: lấy 1 đơn vị đóng gói và lấy liều đầu tiên theo hướng dẫn sử dụng.",
+  2: "Ôn lại bước định lượng toàn bộ lượng thuốc thu được sau mỗi lần lấy liều.",
+  3: "Ôn lại bước lặp lại quy trình với 2 liều nữa để đủ 3 liều đầu.",
+  4: "Ôn lại bước lấy 4 liều giữa: loại bỏ thuốc đến khi số lần lấy còn lại là (n/2 + 1).",
+  5: "Ôn lại bước lấy 3 liều cuối cùng khi trong đồ đựng chỉ còn lại số lần lấy tương đương 3 liều.",
+  6: "Ôn lại bước đánh giá: 3 khoảng 75–125%, 65–135% và trung bình 85–115%, cùng quy định lặp lại phép thử trên 2 đơn vị đóng gói nữa."
+};
+function hintBoxHTML(hints){
+  if(!hints||!hints.length)return "";
+  var items=hints.map(function(h){return "<li>"+h+"</li>";}).join("");
+  return '<div class="hint-box"><p><strong>Gợi ý ôn tập</strong></p><ul>'+items+'</ul></div>';
+}
+function reminderHTML(){
+  return '<div class="retry-reminder"><p>'+REMINDER_TT+'</p></div>';
+}
+var hd1Correct={a:0,b:0};
+var hd1State={a:{attempts:0,retryUsed:false,done:false},b:{attempts:0,retryUsed:false,done:false}};
+var hd2Unlocked=false,hd3Unlocked=false;
+var hd2State={attempts:0,retryUsed:false,done:false};
+var selectedChip=null;
+
+function updateHd1Score(){
+  $("hd1-score").textContent="Đã đúng "+(hd1Correct.a+hd1Correct.b)+"/11";
+}
+function clearSelection(){
+  if(selectedChip){selectedChip.classList.remove("selected");selectedChip=null;}
+}
+function buildRound(key,keepAttempts){
+  var cfg=ROUNDS[key];
+  if(!keepAttempts){hd1State[key]={attempts:0,retryUsed:false,done:false};}
+  $("reset-"+key).disabled=true;
+  hideKey(key);
+  var zonesEl=$("zones-"+key);zonesEl.innerHTML="";
+  cfg.zones.forEach(function(z){
+    var zone=document.createElement("div");
+    zone.className="zone";zone.dataset.zone=z.id;zone.dataset.round=key;
+    zone.setAttribute("role","button");zone.tabIndex=0;
+    zone.setAttribute("aria-label","Đặt thẻ đã chọn vào ngăn "+z.label);
+    zone.innerHTML='<h4><span class="dot" style="background:'+ZONE_COLORS[z.id]+'"></span>'+z.label+'</h4><div class="chips"></div><p class="zone-empty">Chạm vào thẻ rồi chạm vào ngăn này, hoặc kéo–thả thẻ vào đây.</p>';
+    zonesEl.appendChild(zone);
+  });
+  var pool=$("chips-"+key);pool.innerHTML="";
+  shuffle(cfg.chips).forEach(function(c){
+    var chip=document.createElement("button");
+    chip.type="button";chip.className="chip";chip.id="chip-"+c.id;
+    chip.dataset.chip=c.id;chip.dataset.round=key;chip.draggable=true;
+    chip.textContent=c.text;
+    pool.appendChild(chip);
+  });
+  hd1Correct[key]=0;updateHd1Score();
+  hideFeedback("fb-"+key);
+}
+function hideKey(key){var k=$("key-"+key);k.className="feedback";k.innerHTML="";}
+function showKey(key){
+  var cfg=ROUNDS[key];
+  var rows=cfg.chips.map(function(c){
+    if(!c.zone)return "<li>\u201c"+c.text+"\u201d \u2014 kh\u00f4ng thu\u1ed9c ng\u0103n n\u00e0o, \u0111\u1ec3 l\u1ea1i trong ng\u00e2n h\u00e0ng th\u1ebb.</li>";
+    var z="";cfg.zones.forEach(function(zz){if(zz.id===c.zone)z=zz.label;});
+    return "<li>\u201c"+c.text+"\u201d \u2192 "+z+"</li>";
+  }).join("");
+  var k=$("key-"+key);
+  k.className="feedback show good";
+  k.innerHTML="<p><strong>\u0110\u00e1p \u00e1n \u0111\u00fang:</strong></p><ul>"+rows+"</ul>";
+}
+function unlockHd2(){
+  hd2Unlocked=true;
+  $("hd2").classList.remove("locked");
+}
+function unlockHd3(){
+  hd3Unlocked=true;
+  $("hd3").classList.remove("locked");
+}
+function chipCfg(key,id){
+  var list=ROUNDS[key].chips;
+  for(var i=0;i<list.length;i++){if(list[i].id===id)return list[i];}
+  return null;
+}
+function placeChip(chip,container){
+  container.appendChild(chip);
+  chip.classList.remove("wrong");
+  refreshZoneHints(chip.dataset.round);
+}
+function refreshZoneHints(key){
+  var zones=document.querySelectorAll('#zones-'+key+' .zone');
+  zones.forEach(function(z){
+    var has=z.querySelector(".chip");
+    var empty=z.querySelector(".zone-empty");
+    if(empty)empty.style.display=has?"none":"block";
+  });
+}
+function hideFeedback(id){var f=$(id);f.className="feedback";f.innerHTML="";}
+function showFeedback(id,good,html){
+  var f=$(id);f.className="feedback show "+(good?"good":"bad");f.innerHTML=html;
+}
+
+document.addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("zone")){
+    e.preventDefault();
+    if(selectedChip&&selectedChip.dataset.round===e.target.dataset.round){
+      placeChip(selectedChip,e.target.querySelector(".chips"));
+      clearSelection();
+    }
+  }
+});
+/* chip interactions (delegated) */
+document.addEventListener("click",function(e){
+  var chip=e.target.closest?e.target.closest(".chip"):null;
+  if(chip&&!chip.classList.contains("locked")){
+    if(selectedChip===chip){clearSelection();}
+    else{clearSelection();selectedChip=chip;chip.classList.add("selected");}
+    return;
+  }
+  var zone=e.target.closest?e.target.closest(".zone"):null;
+  if(zone&&selectedChip&&selectedChip.dataset.round===zone.dataset.round){
+    placeChip(selectedChip,zone.querySelector(".chips"));
+    clearSelection();
+    return;
+  }
+  var pool=e.target.closest?e.target.closest(".pool"):null;
+  if(pool&&selectedChip){
+    var key=selectedChip.dataset.round;
+    if(pool.id==="pool-"+key){placeChip(selectedChip,$("chips-"+key));clearSelection();}
+  }
+});
+document.addEventListener("dragstart",function(e){
+  var chip=e.target.closest?e.target.closest(".chip"):null;
+  if(chip&&!chip.classList.contains("locked")){
+    e.dataTransfer.setData("text/plain",chip.id);
+    e.dataTransfer.effectAllowed="move";
+  }
+});
+document.addEventListener("dragover",function(e){
+  var zone=e.target.closest?e.target.closest(".zone"):null;
+  var pool=e.target.closest?e.target.closest(".pool"):null;
+  if(zone||pool){e.preventDefault();if(zone)zone.classList.add("dragover");}
+});
+document.addEventListener("dragleave",function(e){
+  var zone=e.target.closest?e.target.closest(".zone"):null;
+  if(zone)zone.classList.remove("dragover");
+});
+document.addEventListener("drop",function(e){
+  var zone=e.target.closest?e.target.closest(".zone"):null;
+  var pool=e.target.closest?e.target.closest(".pool"):null;
+  if(!zone&&!pool)return;
+  e.preventDefault();
+  var id=e.dataTransfer.getData("text/plain");
+  var chip=$(id);
+  if(!chip||chip.classList.contains("locked"))return;
+  if(zone){
+    zone.classList.remove("dragover");
+    if(chip.dataset.round===zone.dataset.round)placeChip(chip,zone.querySelector(".chips"));
+  }else if(pool&&pool.id==="pool-"+chip.dataset.round){
+    placeChip(chip,$("chips-"+chip.dataset.round));
+  }
+  clearSelection();
+});
+
+function checkRound(key){
+  var st=hd1State[key];
+  if(st.done)return;
+  var cfg=ROUNDS[key];
+  var anyPlaced=cfg.chips.some(function(c){var ch=$("chip-"+c.id);return ch&&ch.closest(".zone");});
+  if(!anyPlaced){
+    showFeedback("fb-"+key,false,"<p>Hãy đặt các thẻ vào ngăn trước khi kiểm tra. Gợi ý: "+cfg.badHint+"</p>");
+    return;
+  }
+  st.attempts++;
+  var correct=0;
+  var wrongIds=[];
+  cfg.chips.forEach(function(c){
+    var chip=$("chip-"+c.id);
+    if(!chip)return;
+    if(chip.classList.contains("locked")){correct++;return;}
+    var zoneEl=chip.closest(".zone");
+    if(c.zone&&zoneEl&&zoneEl.dataset.zone===c.zone){
+      chip.classList.add("locked");chip.classList.remove("wrong");chip.draggable=false;
+      correct++;
+    }else{
+      wrongIds.push(c.id);
+      if(zoneEl)chip.classList.add("wrong");
+    }
+  });
+  hd1Correct[key]=correct;updateHd1Score();
+  var trapsPlaced=cfg.chips.some(function(c){var ch=$("chip-"+c.id);return !c.zone&&ch&&ch.closest(".zone");});
+  if(correct>=cfg.total&&!trapsPlaced){
+    st.done=true;
+    showFeedback("fb-"+key,true,"<p>"+cfg.goodText+"</p>");
+    hideKey(key);
+    if(hd1State.a.done&&hd1State.b.done)unlockHd2();
+  }else if(st.attempts===1){
+    var hints1=wrongIds.map(function(id){return HINTS_HD1[key][id];}).filter(Boolean);
+    showFeedback("fb-"+key,false,"<p>Đúng "+correct+"/"+cfg.total+" thẻ. Các thẻ đúng đã được khóa lại; các thẻ tô đỏ vẫn ở trong ngăn — bạn có thể kéo chúng sang ngăn khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).</p>"+hintBoxHTML(hints1)+reminderHTML());
+    $("reset-"+key).disabled=false;
+  }else{
+    showFeedback("fb-"+key,false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correct+"/"+cfg.total+"). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ để ôn lại.</p>");
+    showKey(key);
+    $("reset-"+key).disabled=true;
+  }
+  refreshZoneHints(key);
+}
+function retryRound(key){
+  var st=hd1State[key];
+  if(st.done||st.attempts!==1||st.retryUsed)return;
+  st.retryUsed=true;
+  buildRound(key,true);
+  $("reset-"+key).disabled=true;
+}
+$("check-a").addEventListener("click",function(){checkRound("a");});
+$("check-b").addEventListener("click",function(){checkRound("b");});
+$("reset-a").addEventListener("click",function(){retryRound("a");});
+$("reset-b").addEventListener("click",function(){retryRound("b");});
+buildRound("a");buildRound("b");
+
+/* ================= HĐ2 ================= */
+var ORDER_ITEMS=[
+  {pos:1,text:"Lấy 1 đơn vị đóng gói để thử; lấy thuốc theo hướng dẫn sử dụng, chuyển vào thiết bị thu mẫu, lượng thuốc tương đương một liều khuyến cáo tối thiểu."},
+  {pos:2,text:"Định lượng toàn bộ lượng thuốc thu được; nếu thuốc chứa nhiều dược chất, định lượng tất cả các dược chất có trong thuốc."},
+  {pos:3,text:"Lặp lại quy trình với 2 liều nữa."},
+  {pos:4,text:"Tiếp tục lấy thuốc ra khỏi đồ đựng và loại bỏ lượng thuốc này đến khi số lần lấy thuốc còn lại trong đồ đựng là (n/2 + 1), trong đó n là tổng số lần lấy thuốc của một đơn vị đóng gói ghi trên nhãn; lấy thuốc vào thiết bị thu mẫu và định lượng từng liều với 4 liều tiếp theo."},
+  {pos:5,text:"Tiếp tục lấy thuốc ra khỏi đồ đựng và loại bỏ lượng thuốc này đến khi trong đồ đựng chỉ còn lại số lần lấy thuốc tương đương 3 liều; chuyển vào thiết bị thu mẫu và định lượng từng liều với 3 liều cuối cùng này."},
+  {pos:6,text:"Đánh giá: chế phẩm đạt yêu cầu nếu kết quả định lượng của 9 trong số 10 liều nằm trong khoảng 75% đến 125% giá trị trung bình của 10 liều và tất cả các liều nằm trong khoảng 65% đến 135% giá trị trung bình của 10 liều; giá trị trung bình của các liều được thử nằm trong khoảng 85% đến 115% hàm lượng 1 liều công bố trên nhãn. Nếu có 2 hoặc 3 liều nằm ngoài khoảng 75% đến 125% nhưng trong khoảng 65% đến 135%, lặp lại toàn bộ quy trình thử trên với 2 đơn vị đóng gói nữa."}
+];
+var orderState=[];   /* array of pos values in display order */
+var lockedPos={};    /* display index -> true */
+var INITIAL_ORDER=[4,1,6,2,5,3];
+
+function renderOrder(){
+  var list=$("order-list");list.innerHTML="";
+  orderState.forEach(function(posVal,idx){
+    var item=ORDER_ITEMS[posVal-1];
+    var li=document.createElement("li");
+    li.className="order-item"+(lockedPos[idx]?" locked":"");
+    li.draggable=!lockedPos[idx];
+    li.dataset.index=idx;
+    var lockedMark=lockedPos[idx]?" ✓":"";
+    li.innerHTML='<span class="pos-badge">'+(idx+1)+'</span>'+
+      '<span class="grip" aria-hidden="true">⠿</span>'+
+      '<span class="order-text">'+item.text+lockedMark+'</span>'+
+      '<span class="move-btns">'+
+      '<button type="button" data-move="-1" aria-label="Đưa thẻ lên trên">▲</button>'+
+      '<button type="button" data-move="1" aria-label="Đưa thẻ xuống dưới">▼</button>'+
+      '</span>';
+    list.appendChild(li);
+  });
+  /* disable move buttons at unlocked boundaries */
+  list.querySelectorAll(".order-item").forEach(function(li){
+    var idx=parseInt(li.dataset.index,10);
+    var up=li.querySelector('[data-move="-1"]'),down=li.querySelector('[data-move="1"]');
+    if(findUnlocked(idx,-1)===null)up.disabled=true;
+    if(findUnlocked(idx,1)===null)down.disabled=true;
+  });
+}
+function findUnlocked(idx,dir){
+  var j=idx+dir;
+  while(j>=0&&j<orderState.length){
+    if(!lockedPos[j])return j;
+    j+=dir;
+  }
+  return null;
+}
+function swapOrder(i,j){
+  var t=orderState[i];orderState[i]=orderState[j];orderState[j]=t;
+  renderOrder();
+}
+$("order-list").addEventListener("click",function(e){
+  if(!hd2Unlocked)return;
+  var btn=e.target.closest?e.target.closest("[data-move]"):null;
+  if(!btn||btn.disabled)return;
+  var li=btn.closest(".order-item");var idx=parseInt(li.dataset.index,10);
+  var dir=parseInt(btn.dataset.move,10);
+  var target=findUnlocked(idx,dir);
+  if(target!==null)swapOrder(idx,target);
+});
+var dragIdx=null;
+$("order-list").addEventListener("dragstart",function(e){
+  if(!hd2Unlocked)return;
+  var li=e.target.closest(".order-item");
+  if(!li||li.classList.contains("locked"))return;
+  dragIdx=parseInt(li.dataset.index,10);
+  li.classList.add("dragging");
+  e.dataTransfer.effectAllowed="move";
+  try{e.dataTransfer.setData("text/plain","order");}catch(err){}
+});
+$("order-list").addEventListener("dragover",function(e){
+  if(!hd2Unlocked)return;
+  var li=e.target.closest(".order-item");
+  if(!li||dragIdx===null)return;
+  e.preventDefault();
+  li.classList.add("dragover");
+});
+$("order-list").addEventListener("dragleave",function(e){
+  var li=e.target.closest(".order-item");
+  if(li)li.classList.remove("dragover");
+});
+$("order-list").addEventListener("drop",function(e){
+  if(!hd2Unlocked)return;
+  var li=e.target.closest(".order-item");
+  if(!li||dragIdx===null)return;
+  e.preventDefault();
+  var target=parseInt(li.dataset.index,10);
+  if(!lockedPos[target]&&target!==dragIdx){
+    var val=orderState.splice(dragIdx,1)[0];
+    orderState.splice(target,0,val);
+    renderOrder();
+  }
+  dragIdx=null;
+});
+$("order-list").addEventListener("dragend",function(){dragIdx=null;renderOrder();});
+
+$("check-order").addEventListener("click",function(){
+  if(!hd2Unlocked||hd2State.done)return;
+  hd2State.attempts++;
+  var firstWrong=-1,correctCount=0;
+  orderState.forEach(function(posVal,idx){
+    if(posVal===idx+1){lockedPos[idx]=true;correctCount++;}
+    else if(firstWrong===-1){firstWrong=idx;}
+  });
+  renderOrder();
+  document.querySelectorAll(".order-item").forEach(function(li){
+    var idx=parseInt(li.dataset.index,10);
+    if(!lockedPos[idx])li.classList.add("misplaced");
+  });
+  if(correctCount===6){
+    hd2State.done=true;
+    showFeedback("fb-order",true,"<p>Đúng 6/6. Ba khâu cốt lõi: lấy 3 liều đầu – 4 liều giữa – 3 liều cuối (tổng 10 liều) → định lượng từng liều → đánh giá theo 3 khoảng 75–125%, 65–135% và trung bình 85–115%.</p>");
+    buildDiagram();
+    $("diagram-box").classList.add("show");
+    unlockHd3();
+  }else if(hd2State.attempts===1){
+    var hints2=[];
+    orderState.forEach(function(posVal,idx){if(posVal!==idx+1&&hints2.indexOf(HINTS_HD2[posVal])===-1)hints2.push(HINTS_HD2[posVal]);});
+    showFeedback("fb-order",false,"<p>Đúng "+correctCount+"/6 vị trí. Các vị trí đúng đã được khóa lại; các vị trí tô đỏ vẫn có thể kéo đổi chỗ — hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).</p>"+hintBoxHTML(hints2)+reminderHTML());
+    $("reset-order").disabled=false;
+  }else{
+    showFeedback("fb-order",false,"<p>Lần chấm thứ hai vẫn chưa đúng hết (đúng "+correctCount+"/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ để ôn lại.</p>");
+    buildDiagram();
+    $("diagram-box").classList.add("show");
+    $("reset-order").disabled=true;
+  }
+});
+$("reset-order").addEventListener("click",function(){
+  if(!hd2Unlocked||hd2State.done||hd2State.attempts!==1||hd2State.retryUsed)return;
+  hd2State.retryUsed=true;
+  orderState=INITIAL_ORDER.slice();lockedPos={};
+  hideFeedback("fb-order");
+  $("diagram-box").classList.remove("show");
+  $("reset-order").disabled=true;
+  renderOrder();
+});
+orderState=INITIAL_ORDER.slice();
+renderOrder();
+
+function diagramSVGString(){
+  var steps=[
+    "1. Lấy 1 đơn vị đóng gói — lấy liều đầu tiên theo hướng dẫn sử dụng",
+    "2. Định lượng toàn bộ lượng thuốc thu được",
+    "3. Lặp lại quy trình với 2 liều nữa (đủ 3 liều đầu)",
+    "4. Loại bỏ thuốc đến khi còn (n/2 + 1) lần lấy — định lượng 4 liều giữa",
+    "5. Loại bỏ thuốc đến khi còn 3 liều — định lượng 3 liều cuối",
+    "6. Đánh giá: 9/10 liều trong 75–125%, tất cả trong 65–135%, trung bình trong 85–115%"
+  ];
+  var parts=['<svg xmlns="http://www.w3.org/2000/svg" width="640" height="430" viewBox="0 0 640 430" font-family="Segoe UI, Arial, sans-serif">',
+    '<rect width="640" height="430" fill="#F2F8F6"/>',
+    '<text x="320" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#14655A">Trình tự thử độ đồng đều liều phân phối trong một đơn vị đóng gói</text>'];
+  steps.forEach(function(s,i){
+    var y=48+i*62;
+    parts.push('<rect x="30" y="'+y+'" width="580" height="46" rx="9" fill="#FFFFFF" stroke="#14655A" stroke-width="1.5"/>');
+    parts.push('<text x="46" y="'+(y+29)+'" font-size="14.5" fill="#1D2A28">'+s.replace(/&/g,"&amp;").replace(/</g,"&lt;")+'</text>');
+    if(i<steps.length-1){
+      parts.push('<path d="M320 '+(y+46)+' l0 12 m-6 -6 l6 7 l6 -7" stroke="#B03A2E" stroke-width="2.4" fill="none"/>');
+    }
+  });
+  parts.push('</svg>');
+  return parts.join("");
+}
+function buildDiagram(){
+  $("svg-holder").innerHTML=diagramSVGString();
+}
+$("download-svg").addEventListener("click",function(){
+  var blob=new Blob([diagramSVGString()],{type:"image/svg+xml"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download="so-do-trinh-tu-thu-do-dong-deu-lieu-phan-phoi.svg";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},800);
+});
+
+/* ================= HĐ3 ================= */
+var CASES=[
+  {
+    id:"case1",
+    title:"Lô 1 — Cao lỏng Ích mẫu: thử độ trong thấy váng mốc",
+    scenario:"Kiểm nghiệm viên lấy riêng phần phía trên của lọ cao lỏng Ích mẫu, chỉ để lại khoảng 10 ml đến 15 ml, chuyển phần còn lại vào bát sứ men trắng, nghiêng bát cho cao lỏng chảy trên thành bát tạo thành một lớp để quan sát. Quan sát dưới ánh sáng thường thấy có 2 váng mốc nhỏ xuất hiện.",
+    decisions:[
+      {
+        title:"Quyết định 1 — Hướng xử lý tiếp theo",
+        q:"Hướng xử lý tiếp theo đúng quy định là gì?",
+        options:[
+          "Thử lại lần thứ hai với một đơn vị đóng gói (lọ) khác",
+          "Loại bỏ ngay lô thuốc và kết luận không đạt",
+          "Lọc cao lỏng qua giấy lọc xếp gấp rồi quan sát lại trên bát sứ men trắng",
+          "Lấy thêm 5 lọ nữa gộp lại rồi ly tâm lấy dịch trong để đánh giá"
+        ],
+        correct:0,
+        hint:"Gợi ý: nghĩ về hướng xử lý quy định khi lần thử độ trong chưa đạt — có được kết luận lô thuốc không đạt ngay sau lần thử đầu không?",
+        answer:"Thử lại lần thứ hai với một đơn vị đóng gói (lọ) khác; chưa được kết luận lô thuốc không đạt ngay sau lần thử đầu."
+      },
+      {
+        title:"Quyết định 2 — Thể tích lấy riêng khi thử độ trong",
+        q:"Khi thử độ trong của cao lỏng, thể tích lấy riêng từ phần phía trên của đơn vị đóng gói là bao nhiêu?",
+        options:[
+          "Lấy riêng khoảng 10 ml đến 15 ml",
+          "Lấy riêng khoảng 2 ml đến 5 ml",
+          "Lấy riêng khoảng 20 ml đến 30 ml",
+          "Lấy riêng khoảng 50 ml đến 100 ml"
+        ],
+        correct:0,
+        hint:"Gợi ý: nhớ thể tích phần phía trên được lấy riêng khi thử độ trong của cao lỏng.",
+        answer:"Lấy riêng khoảng 10 ml đến 15 ml từ phần phía trên của đơn vị đóng gói."
+      },
+      {
+        title:"Quyết định 3 — Kết luận sau lần thử lại",
+        q:"Nếu thử lại lần thứ hai với một đơn vị đóng gói khác mà vẫn không đạt thì kết luận thế nào về lô thuốc?",
+        options:[
+          "Coi như lô thuốc không đạt chỉ tiêu này",
+          "Thử lại lần thứ ba với 10 đơn vị đóng gói khác",
+          "Kết luận lô thuốc đạt vì lần đầu chỉ là váng mốc nhỏ",
+          "Bỏ qua chỉ tiêu độ trong và kiểm tra chỉ tiêu khác thay thế"
+        ],
+        correct:0,
+        hint:"Gợi ý: nghĩ về kết luận khi lần thử lại thứ hai vẫn không đạt.",
+        answer:"Nếu lần thứ hai vẫn không đạt thì coi như lô thuốc không đạt chỉ tiêu này."
+      }
+    ]
+  },
+  {
+    id:"case2",
+    title:"Lô 2 — Hoàn mật ong (tễ): hàm ẩm 16%, viên 12 g, luyện mật",
+    scenario:"Phòng kiểm nghiệm nhận một lô hoàn mật ong (tễ) mới sản xuất. Kiểm nghiệm viên xác định hàm ẩm của lô hoàn là 16%; một viên hoàn trong lô có khối lượng 12 g; mật ong dùng làm tá dược dính được luyện bằng cách thêm nước vào mật, đun sôi vớt bỏ bọt rồi lọc qua gạc và cô nhỏ lửa cho đến khi giọt mật thành “châu”.",
+    decisions:[
+      {
+        title:"Quyết định 1 — Đánh giá hàm ẩm",
+        q:"Với hàm ẩm 16%, lô hoàn mật ong này đạt hay không đạt chỉ tiêu giới hạn hàm ẩm?",
+        options:[
+          "Không đạt, vì hoàn mật ong và hoàn chứa cao đặc có giới hạn hàm ẩm không quá 15%",
+          "Đạt, vì hoàn mật ong có giới hạn hàm ẩm không quá 18%",
+          "Đạt, vì giới hạn hàm ẩm của hoàn mật ong là không quá 20%",
+          "Không đạt, vì hoàn mật ong phải có hàm ẩm không quá 9%"
+        ],
+        correct:0,
+        hint:"Gợi ý: đối chiếu hàm ẩm 16% với giới hạn hàm ẩm của hoàn mật ong.",
+        answer:"Không đạt: hoàn mật ong và hoàn chứa cao đặc có giới hạn hàm ẩm không quá 15%; hàm ẩm 16% đã vượt giới hạn."
+      },
+      {
+        title:"Quyết định 2 — Khối lượng viên hoàn mật ong",
+        q:"Viên hoàn mật ong (tễ) có khối lượng 12 g có nằm trong giới hạn khối lượng quy định không?",
+        options:[
+          "Nằm trong giới hạn: khối lượng viên hoàn mật ong có thể đến 12 g",
+          "Vượt giới hạn: khối lượng viên hoàn mật ong tối đa là 0,5 g",
+          "Vượt giới hạn: khối lượng viên hoàn mật ong tối đa là 2 g",
+          "Vượt giới hạn: khối lượng viên hoàn mật ong tối đa là 5 g"
+        ],
+        correct:0,
+        hint:"Gợi ý: nhớ khối lượng viên hoàn mật ong (tễ) có thể đến bao nhiêu gam.",
+        answer:"Nằm trong giới hạn: hoàn mật ong thường gọi là “tễ”, khối lượng viên có thể đến 12 g."
+      },
+      {
+        title:"Quyết định 3 — Tỷ lệ nước khi luyện mật",
+        q:"Khi luyện mật ong làm tá dược dính, tỷ lệ nước thêm vào mật ban đầu trước khi đun sôi vớt bọt là bao nhiêu?",
+        options:[
+          "Thêm khoảng 20% nước vào mật",
+          "Thêm khoảng 50% nước vào mật",
+          "Thêm khoảng 5% nước vào mật",
+          "Thêm khoảng 80% nước vào mật"
+        ],
+        correct:0,
+        hint:"Gợi ý: nhớ tỷ lệ nước thêm vào mật khi luyện mật ong làm tá dược dính.",
+        answer:"Thêm khoảng 20% nước vào mật trước khi đun sôi vớt bọt."
+      }
+    ]
+  }
+];
+var caseDone={case1:0,case2:0};
+
+function renderCases(){
+  var wrap=$("cases");wrap.innerHTML="";
+  CASES.forEach(function(cs){
+    var div=document.createElement("div");div.className="case";div.id=cs.id;
+    var html='<h3>'+cs.title+'</h3><div class="scenario"><p>'+cs.scenario+'</p></div>';
+    cs.decisions.forEach(function(d,di){
+      html+='<div class="decision" data-case="'+cs.id+'" data-dec="'+di+'">';
+      html+='<h4>'+d.title+'</h4><p class="q">'+d.q+'</p><div class="opts">';
+      d.options.forEach(function(opt,oi){
+        html+='<button type="button" class="opt" data-opt="'+oi+'"><span class="letter">'+"ABCD"[oi]+'.</span>'+opt+'</button>';
+      });
+      html+='</div>';
+      html+='<p class="hint" role="status"></p>';
+      html+='<label class="explain-label" for="ex-'+cs.id+'-'+di+'">Giải thích của bạn (1–2 câu):</label>';
+      html+='<textarea id="ex-'+cs.id+'-'+di+'" placeholder="Viết căn cứ từ bài giảng cho lựa chọn của bạn…"></textarea>';
+      html+='<div class="btn-row"><button type="button" class="btn" data-check-dec="'+cs.id+'-'+di+'" disabled>Kiểm tra quyết định</button></div>';
+      html+='<p class="attempts"></p>';
+      html+='<div class="answer-box"><p class="ab-label">Đáp án gợi ý</p><p>'+d.answer+'</p></div>';
+      html+='</div>';
+    });
+    html+='<p class="case-status" id="status-'+cs.id+'" aria-live="polite">Đã đúng 0/3 quyết định</p>';
+    div.innerHTML=html;
+    wrap.appendChild(div);
+  });
+}
+renderCases();
+
+/* HĐ3 — mô hình 2 lần thử theo từng quyết định:
+   chọn phương án rồi bấm “Kiểm tra quyết định”. Lần sai 1: hiện gợi ý ôn
+   tập + nhắc làm lại, KHÔNG hiện đáp án mẫu. Lần sai 2: hiện đáp án mẫu,
+   khóa quyết định, không tính điểm, không thử lại. Chọn đúng (lần 1 hoặc
+   lần 2): hiện đáp án mẫu để đối chiếu và tính 1 điểm. Không có nút làm
+   lại ca — sau lần 2 thất bại hoạt động kết thúc ở quyết định đó. */
+$("cases").addEventListener("click",function(e){
+  if(!hd3Unlocked)return;
+  var opt=e.target.closest?e.target.closest(".opt"):null;
+  if(opt&&!opt.disabled){
+    var decSel=opt.closest(".decision");
+    if(decSel.dataset.solved==="1")return;
+    decSel.querySelectorAll(".opt").forEach(function(o){o.classList.remove("selected");});
+    opt.classList.add("selected");
+    var checkBtn=decSel.querySelector("[data-check-dec]");
+    if(checkBtn)checkBtn.disabled=false;
+    return;
+  }
+  var check=e.target.closest?e.target.closest("[data-check-dec]"):null;
+  if(!check||check.disabled)return;
+  var dec=check.closest(".decision");
+  if(dec.dataset.solved==="1")return;
+  var sel=dec.querySelector(".opt.selected");
+  if(!sel)return;
+  var cid=dec.dataset.case,di=parseInt(dec.dataset.dec,10);
+  var cs=null;CASES.forEach(function(c){if(c.id===cid)cs=c;});
+  var d=cs.decisions[di];
+  var chosen=parseInt(sel.dataset.opt,10);
+  var attempts=parseInt(dec.dataset.attempts||"0",10)+1;
+  dec.dataset.attempts=String(attempts);
+  var attEl=dec.querySelector(".attempts");
+  attEl.textContent="Số lần thử quyết định này: "+attempts;
+  attEl.classList.add("show");
+  if(chosen===d.correct){
+    sel.classList.add("correct");sel.classList.remove("selected","wrong");
+    dec.querySelectorAll(".opt").forEach(function(o){o.disabled=true;});
+    dec.dataset.solved="1";
+    dec.querySelector(".answer-box").classList.add("show");
+    dec.querySelector(".hint").className="hint";
+    dec.querySelectorAll(".retry-reminder").forEach(function(r){r.remove();});
+    check.disabled=true;
+    caseDone[cid]++;
+    $("status-"+cid).textContent="Đã đúng "+caseDone[cid]+"/3 quyết định";
+  }else{
+    sel.classList.add("wrong");sel.classList.remove("selected");sel.disabled=true;
+    if(attempts===1){
+      var hint=dec.querySelector(".hint");
+      hint.textContent=d.hint;hint.classList.add("show");
+      if(!dec.querySelector(".retry-reminder")){
+        var rem=document.createElement("div");
+        rem.className="retry-reminder";
+        rem.innerHTML="<p>"+REMINDER_TT+"</p>";
+        hint.parentNode.insertBefore(rem,hint.nextSibling);
+      }
+      check.disabled=true;
+    }else{
+      dec.querySelector(".answer-box").classList.add("show");
+      dec.querySelectorAll(".opt").forEach(function(o){
+        o.disabled=true;
+        if(parseInt(o.dataset.opt,10)===d.correct)o.classList.add("correct");
+      });
+      dec.dataset.solved="1";
+      dec.querySelector(".hint").className="hint";
+      dec.querySelectorAll(".retry-reminder").forEach(function(r){r.remove();});
+      check.disabled=true;
+    }
+  }
+});
+})();
+</script>
+</body>
+</html>
